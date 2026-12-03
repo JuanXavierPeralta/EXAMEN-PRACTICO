@@ -1,4 +1,3 @@
-
 package com.latamairlines.entities;
 
 import jakarta.persistence.Column;
@@ -12,43 +11,50 @@ import jakarta.persistence.SequenceGenerator;
 import jakarta.persistence.Table;
 import java.math.BigDecimal;
 
-@Entity
-@Table(name = "tb_equipaje")
+// ENTIDAD PERSISTENTE Y MAPEO OBJETO-RELACIONAL (ORM)
+@Entity // Reconoce la clase como entidad JPAF
+@Table(name = "tb_equipaje") // Vincula la entidad con la tabla
 public class Equipaje {
 
     // IDENTIFICADOR AUTOMATICO
-    @Id
-    @GeneratedValue(
+    @Id // Define la clave primaria
+    @GeneratedValue( // Generacion automatica del ID
         strategy = GenerationType.SEQUENCE,
         generator = "equipaje_generator"
     )
-    @SequenceGenerator(
+    @SequenceGenerator( // Configuracion de la secuencia
         name = "equipaje_generator",
         sequenceName = "tb_equipaje_seq",
-        allocationSize = 1
+        allocationSize = 1 // Reserva IDs de uno en uno
     )
     @Column(name = "eq_id", nullable = false)
     private Integer id;
 
-    // ATRIBUTOS
+    // ATRIBUTOS: MAPEO CON LAS COLUMNAS DE LA TABLA
+    // nullable = false: No permite valores nulos
+
     @Column(name = "eq_tipo", nullable = false)
     private String tipo;
 
+    // BigDecimal: Precision en valores decimales
     @Column(name = "eq_pesoKg",
             nullable = false,
-            precision = 6,
-            scale = 2)
+            precision = 6, // Cantidad total de digitos
+            scale = 2) // Cantidad de digitos decimales
     private BigDecimal pesoKg;
 
-    // MUCHOS EQUIPAJES PUEDEN PERTENECER A UNA RESERVA
+    /////// MUCHOS EQUIPAJES PUEDEN PERTENECER A UNA SOLA RESERVA ///////
+    // Relacion MUCHOS A UNO
+    // optional = false: Relacion obligatoria
     @ManyToOne(optional = false)
     @JoinColumn(name = "eq_reserva", nullable = false)
     private Reserva reserva;
 
-    // CONSTRUCTORES
+    // CONSTRUCTOR VACIO: Requerido por JPA
     public Equipaje() {
     }
 
+    // CONSTRUCTOR PARAMETRIZADO: Inicializa los atributos
     public Equipaje(String tipo, BigDecimal pesoKg,
                     Reserva reserva) {
         this.tipo = tipo;
@@ -56,7 +62,7 @@ public class Equipaje {
         this.reserva = reserva;
     }
 
-    // GETTERS
+    // GETTERS: Obtener los valores de los atributos
     public Integer getId() {
         return id;
     }
@@ -73,7 +79,7 @@ public class Equipaje {
         return reserva;
     }
 
-    // SETTERS
+    // SETTERS: Modificar los valores de los atributos
     public void setTipo(String tipo) {
         this.tipo = tipo;
     }

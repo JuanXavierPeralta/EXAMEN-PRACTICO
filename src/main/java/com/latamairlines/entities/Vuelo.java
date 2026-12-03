@@ -12,25 +12,28 @@ import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
-@Table(name = "tb_vuelo")
+// ENTIDAD PERSISTENTE Y MAPEO OBJETO-RELACIONAL (ORM)
+@Entity // Reconoce la clase como entidad JPA
+@Table(name = "tb_vuelo") // Vincula la entidad con la tabla
 public class Vuelo {
 
     // IDENTIFICADOR AUTOMATICO
-    @Id
-    @GeneratedValue(
+    @Id // Define la clave primaria
+    @GeneratedValue( // Generacion automatica del ID
         strategy = GenerationType.SEQUENCE,
         generator = "vuelo_generator"
     )
-    @SequenceGenerator(
+    @SequenceGenerator( // Configuracion de la secuencia
         name = "vuelo_generator",
         sequenceName = "tb_vuelo_seq",
-        allocationSize = 1
+        allocationSize = 1 // Reserva IDs de uno en uno
     )
     @Column(name = "vu_id", nullable = false)
     private Integer id;
 
-    // ATRIBUTOS
+    // ATRIBUTOS: MAPEO CON LAS COLUMNAS DE LA TABLA
+    // nullable = false: No permite valores nulos
+
     @Column(name = "vu_codigo", nullable = false)
     private String codigo;
 
@@ -40,17 +43,20 @@ public class Vuelo {
     @Column(name = "vu_destino", nullable = false)
     private String destino;
 
+    // LocalDateTime: Representa fecha y hora sin zona horaria
     @Column(name = "vu_fechaSalida", nullable = false)
     private LocalDateTime fechaSalida;
 
-    // UN VUELO PUEDE TENER VARIAS RESERVAS
+    /////// UN VUELO PUEDE TENER VARIAS RESERVAS ///////
+    // Relacion de UNO A MUCHOS
     @OneToMany(mappedBy = "vuelo")
     private List<Reserva> reservas = new ArrayList<>();
 
-    // CONSTRUCTORES
+    // CONSTRUCTOR VACIO: Requerido por JPA
     public Vuelo() {
     }
 
+    // CONSTRUCTOR PARAMETRIZADO: Inicializa los atributos
     public Vuelo(String codigo, String origen,
                  String destino, LocalDateTime fechaSalida) {
         this.codigo = codigo;
@@ -59,7 +65,7 @@ public class Vuelo {
         this.fechaSalida = fechaSalida;
     }
 
-    // GETTERS
+    // GETTERS: Obtener los valores de los atributos
     public Integer getId() {
         return id;
     }
@@ -84,7 +90,7 @@ public class Vuelo {
         return reservas;
     }
 
-    // SETTERS
+    // SETTERS: Modificar los valores de los atributos
     public void setCodigo(String codigo) {
         this.codigo = codigo;
     }

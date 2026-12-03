@@ -1,18 +1,32 @@
 <?xml version="1.0" encoding="UTF-8"?>
+
+<!-- MAVEN: GESTION DE DEPENDENCIAS Y COMPILACION DEL PROYECTO -->
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
+
+    <!-- IDENTIFICACION DEL PROYECTO -->
     <modelVersion>4.0.0</modelVersion>
     <groupId>com.latamairlines</groupId>
     <artifactId>Tarea_1</artifactId>
     <version>1.0-SNAPSHOT</version>
     <packaging>jar</packaging>
-    
+
+    <!-- CONFIGURACION DEL PROYECTO -->
     <properties>
+        <!-- Codificacion de caracteres -->
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+
+        <!-- Version de Java para la compilacion -->
         <maven.compiler.release>27</maven.compiler.release>
+
+        <!-- Clase principal para ejecutar el programa -->
         <exec.mainClass>com.latamairlines.Main</exec.mainClass>
     </properties>
-    
+
+    <!-- DEPENDENCIAS: LIBRERIAS EXTERNAS DEL PROYECTO -->
     <dependencies>
+
+        <!-- HIBERNATE ORM: IMPLEMENTACION DE JPA -->
+        <!-- Realiza el mapeo objeto-relacional y genera instrucciones SQL -->
         <!-- Source: https://mvnrepository.com/artifact/org.hibernate.orm/hibernate-core -->
         <dependency>
             <groupId>org.hibernate.orm</groupId>
@@ -20,8 +34,9 @@
             <version>7.4.12.Final</version>
             <scope>compile</scope>
         </dependency>
-    
-    
+
+        <!-- POSTGRESQL JDBC: DRIVER DE BASE DE DATOS -->
+        <!-- Permite la comunicacion entre Java y PostgreSQL -->
         <!-- Source: https://mvnrepository.com/artifact/org.postgresql/postgresql -->
         <dependency>
             <groupId>org.postgresql</groupId>
@@ -30,7 +45,8 @@
             <scope>compile</scope>
         </dependency>
 
-
+        <!-- LOMBOK: GENERACION AUTOMATICA DE CODIGO -->
+        <!-- Permite generar getters, setters y constructores -->
         <!-- Source: https://mvnrepository.com/artifact/org.projectlombok/lombok -->
         <dependency>
             <groupId>org.projectlombok</groupId>
@@ -38,49 +54,63 @@
             <version>1.18.48</version>
             <scope>compile</scope>
         </dependency>
-        
+
+        <!-- ECLIPSELINK: IMPLEMENTACION ALTERNATIVA DE JPA -->
+
+        <!-- COMPONENTE PRINCIPAL DE ECLIPSELINK -->
+        <!-- Proporciona servicios de persistencia y mapeo ORM -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.core</artifactId>
             <version>2.7.12</version>
         </dependency>
-        
+
+        <!-- ASM: MANIPULACION DE BYTECODE JAVA -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.asm</artifactId>
             <version>9.4.0</version>
         </dependency>
-        
+
+        <!-- ANTLR: ANALISIS SINTACTICO DE CONSULTAS -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.antlr</artifactId>
             <version>2.7.12</version>
         </dependency>
-        
+
+        <!-- IMPLEMENTACION JPA DE ECLIPSELINK -->
+        <!-- Gestion de entidades y operaciones de persistencia -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.jpa</artifactId>
             <version>2.7.12</version>
         </dependency>
-        
+
+        <!-- JPQL: ANALISIS Y PROCESAMIENTO DE CONSULTAS JPA -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.jpa.jpql</artifactId>
             <version>2.7.12</version>
         </dependency>
-        
+
+        <!-- MOXY: MAPEO DE OBJETOS JAVA A XML Y JSON -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.moxy</artifactId>
             <version>2.7.12</version>
         </dependency>
-        
+
+        <!-- API DE PERSISTENCIA JPA 2.2 -->
+        <!-- Version antigua que utiliza javax.persistence -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>jakarta.persistence</artifactId>
             <version>2.2.3</version>
         </dependency>
-        
+
+        <!-- GENERACION DEL METAMODELO DE ENTIDADES JPA -->
+        <!-- provided: Disponible durante la compilacion -->
         <dependency>
             <groupId>org.eclipse.persistence</groupId>
             <artifactId>org.eclipse.persistence.jpa.modelgen.processor</artifactId>
@@ -89,5 +119,8 @@
         </dependency>
 
     </dependencies>
-    <name>Tarea_3</name>
+
+    <!-- NOMBRE DEL PROYECTO -->
+    <name>EXAMEN_PRACTICO</name>
+
 </project>

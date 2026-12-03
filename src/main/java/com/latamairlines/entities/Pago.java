@@ -12,52 +12,59 @@ import jakarta.persistence.Table;
 import java.math.BigDecimal;
 import java.time.LocalDateTime;
 
-@Entity
-@Table(name = "tb_pago")
+// ENTIDAD PERSISTENTE Y MAPEO OBJETO-RELACIONAL (ORM)
+@Entity // Reconoce la clase como entidad JPA
+@Table(name = "tb_pago") // Vincula la entidad con la tabla
 public class Pago {
 
     // IDENTIFICADOR AUTOMATICO
-    @Id
-    @GeneratedValue(
+    @Id // Define la clave primaria
+    @GeneratedValue( // Generacion automatica del ID
         strategy = GenerationType.SEQUENCE,
         generator = "pago_generator"
     )
-    @SequenceGenerator(
+    @SequenceGenerator( // Configuracion de la secuencia
         name = "pago_generator",
         sequenceName = "tb_pago_seq",
-        allocationSize = 1
+        allocationSize = 1 // Reserva IDs de uno en uno
     )
     @Column(name = "pa_id", nullable = false)
     private Integer id;
 
-    // ATRIBUTOS
+    // ATRIBUTOS: MAPEO CON LAS COLUMNAS DE LA TABLA
+    // nullable = false: No permite valores nulos
+    // BigDecimal: Precision en valores monetarios
     @Column(
         name = "pa_monto",
         nullable = false,
-        precision = 12,
-        scale = 2
+        precision = 12, // Cantidad total de digitos
+        scale = 2 // Cantidad de digitos decimales
     )
     private BigDecimal monto;
 
+    // LocalDateTime: Almacena fecha y hora
     @Column(name = "pa_fechaPago", nullable = false)
     private LocalDateTime fechaPago;
 
     @Column(name = "pa_metodoPago", nullable = false)
     private String metodoPago;
 
-    // CADA PAGO PERTENECE A UNA RESERVA
+    //////// UN PAGO PUEDE PERTENECER A UNA SOLA RESERVA ////////
+    // Relacion UNO A UNO
+    // optional = false: Relacion obligatoria
     @OneToOne(optional = false)
     @JoinColumn(
         name = "pa_reserva",
-        nullable = false,
-        unique = true
+        nullable = false, // Clave foranea obligatoria
+        unique = true // Impide dos pagos para una misma reserva
     )
     private Reserva reserva;
 
-    // CONSTRUCTORES
+    // CONSTRUCTOR VACIO: Requerido por JPA
     public Pago() {
     }
 
+    // CONSTRUCTOR PARAMETRIZADO: Inicializa los atributos
     public Pago(BigDecimal monto, LocalDateTime fechaPago,
                 String metodoPago, Reserva reserva) {
         this.monto = monto;
@@ -66,7 +73,7 @@ public class Pago {
         this.reserva = reserva;
     }
 
-    // GETTERS
+    // GETTERS: Obtener los valores de los atributos
     public Integer getId() {
         return id;
     }
@@ -87,7 +94,7 @@ public class Pago {
         return reserva;
     }
 
-    // SETTERS
+    // SETTERS: Modificar los valores de los atributos
     public void setMonto(BigDecimal monto) {
         this.monto = monto;
     }

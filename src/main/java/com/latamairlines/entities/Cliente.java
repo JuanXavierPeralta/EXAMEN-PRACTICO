@@ -11,25 +11,29 @@ import jakarta.persistence.Table;
 import java.util.ArrayList;
 import java.util.List;
 
-@Entity
-@Table(name = "tb_cliente")
+// ENTIDAD PERSISTENTE Y MAPEO OBJETO-RELACIONAL (ORM)
+@Entity // Reconoce la clase como entidad JPA
+@Table(name = "tb_cliente") // Vincula la entidad con la tabla
 public class Cliente {
 
     // IDENTIFICADOR AUTOMATICO
-    @Id
-    @GeneratedValue(
+    @Id // Define la clave primaria
+    @GeneratedValue( // Generacion automatica del ID
         strategy = GenerationType.SEQUENCE,
         generator = "cliente_generator"
     )
-    @SequenceGenerator(
+    @SequenceGenerator( // Configuracion de la secuencia
         name = "cliente_generator",
         sequenceName = "tb_cliente_seq",
-        allocationSize = 1
+        allocationSize = 1 // Generacion de uno en uno
     )
     @Column(name = "cl_id", nullable = false)
     private Integer id;
 
-    // ATRIBUTOS
+    // ATRIBUTOS: MAPEO CON LAS COLUMNAS DE LA TABLA
+    // nullable = false: Campo obligatorio
+    // unique = true: No permite valores duplicados
+
     @Column(name = "cl_nombre", nullable = false)
     private String nombre;
 
@@ -39,14 +43,16 @@ public class Cliente {
     @Column(name = "cl_correo", nullable = false)
     private String correo;
 
-    // UN CLIENTE PUEDE TENER VARIAS RESERVAS
+    ////// UN CLIENTE PUEDE TENER VARIAS RESERVAS ///////
+    // Relacion de UNO A MUCHOS
     @OneToMany(mappedBy = "cliente")
     private List<Reserva> reservas = new ArrayList<>();
 
-    // CONSTRUCTORES
+    // CONSTRUCTOR VACIO: Requerido por JPA
     public Cliente() {
     }
 
+    // CONSTRUCTOR PARAMETRIZADO: Inicializa los atributos
     public Cliente(String nombre, String identificacion,
                    String correo) {
         this.nombre = nombre;
@@ -54,7 +60,7 @@ public class Cliente {
         this.correo = correo;
     }
 
-    // GETTERS
+    // GETTERS: Obtener los valores de los atributos
     public Integer getId() {
         return id;
     }
@@ -75,7 +81,7 @@ public class Cliente {
         return reservas;
     }
 
-    // SETTERS
+    // SETTERS: Modificar los valores de los atributos
     public void setNombre(String nombre) {
         this.nombre = nombre;
     }
